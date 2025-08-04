@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DJ Sthukzen Booking Site</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #222;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      color: #ff4081;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #ff4081;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #e73370;
+    }
+
+    button.cancel-btn {
+      background-color: #555;
+      margin-top: 10px;
+    }
+
+    button.cancel-btn:hover {
+      background-color: #777;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #confirmation {
+      margin-top: 20px;
+      color: lightgreen;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Step 1: Welcome Form -->
+    <div id="welcomeForm">
+      <h1>Welcome to DJ Sthukzen Booking</h1>
+      <p>Please tell us your name to get started:</p>
+      <label for="username">Your Name:</label>
+      <input type="text" id="username" required />
+      <button onclick="goToBooking()">Book Artist</button>
+    </div>
+
+    <!-- Step 2: Booking Form -->
+    <div id="bookingForm" class="hidden">
+      <h2>Book Your DJ</h2>
+
+      <form
+        id="booking"
+        action="https://formspree.io/f/xrblawqb"
+        method="POST"
+      >
+        <input type="hidden" name="artist" value="Sthukzen" />
+
+        <label for="name">Your Name:</label>
+        <!-- add a name input inside form for Formspree -->
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+        />
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="event">Event Type:</label>
+        <select id="event" name="event" onchange="checkEventType()" required>
+          <option value="">-- Select an Event --</option>
+          <option>Birthday Party</option>
+          <option>Wedding</option>
+          <option>Corporate Event</option>
+          <option>Club Night</option>
+          <option>School Dance</option>
+          <option>Graduation</option>
+          <option>Engagement Party</option>
+          <option>Pool Party</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <!-- Hidden custom event input -->
+        <div id="otherEventDiv" style="display: none;">
+          <label for="otherEvent">Please specify the event type:</label>
+          <input type="text" id="otherEvent" name="otherEvent" />
+        </div>
+
+        <label for="date">Event Date:</label>
+        <input type="date" id="date" name="date" required />
+
+        <label for="details">Event Details:</label>
+        <textarea
+          id="details"
+          name="details"
+          rows="4"
+          placeholder="Venue, time, special requests..."
+        ></textarea>
+
+        <button type="submit" id="submitBtn">Submit Booking</button>
+        <button type="button" class="cancel-btn" onclick="cancelBooking()">
+          Cancel
+        </button>
+      </form>
+
+      <div id="confirmation"></div>
+    </div>
+  </div>
+
+  <script>
+    function goToBooking() {
+      const nameInput = document.getElementById("username");
+      const formNameInput = document.getElementById("name");
+      if (nameInput.value.trim() === "") {
+        alert("Please enter your name first.");
+        return;
+      }
+
+      // Copy user name from welcome input to booking form input
+      formNameInput.value = nameInput.value.trim();
+
+      document.getElementById("welcomeForm").style.display = "none";
+      document.getElementById("bookingForm").style.display = "block";
+    }
+
+    function checkEventType() {
+      const eventDropdown = document.getElementById("event");
+      const otherEventDiv = document.getElementById("otherEventDiv");
+      const selectedValue = eventDropdown.value;
+
+      if (selectedValue === "Other") {
+        otherEventDiv.style.display = "block";
+        document.getElementById("otherEvent").required = true;
+      } else {
+        otherEventDiv.style.display = "none";
+        document.getElementById("otherEvent").required = false;
+      }
+    }
+
+    function cancelBooking() {
+      // Hide booking form, show welcome form again
+      document.getElementById("bookingForm").style.display = "none";
+      document.getElementById("welcomeForm").style.display = "block";
+
+      // Reset booking form and confirmation message
+      document.getElementById("booking").reset();
+      document.getElementById("otherEventDiv").style.display = "none";
+      document.getElementById("confirmation").innerText = "";
+    }
+  </script>
+</body>
+</html>
